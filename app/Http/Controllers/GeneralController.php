@@ -64,11 +64,14 @@ class GeneralController extends Controller
 
     public function downloadFileInformasi(string $filename = null) {
         try {
-            if (Storage::exists("fileInformasi/".$filename)){
-                return response()->download(
-                    storage_path("app/fileInformasi/" . $filename));
+            // Cegah path traversal: buang komponen direktori dari nama file.
+            $filename = basename($filename ?? '');
+
+            if ($filename === '' || !Storage::exists("fileInformasi/".$filename)){
+                return response("File Not Found!");
             }
-            return response("File Not Found!");
+            return response()->download(
+                storage_path("app/fileInformasi/" . $filename));
 
         } catch (\Exception $e) {
             throw new CatchErrorException("[DOWNLOAD FILE INFORMASI] has error ". $e);
