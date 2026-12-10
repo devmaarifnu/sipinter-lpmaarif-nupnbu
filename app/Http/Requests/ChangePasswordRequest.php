@@ -23,7 +23,7 @@ class ChangePasswordRequest extends FormRequest
     {
         return [
             'last_pass' => 'required',
-            'new_pass' => 'required',
+            'new_pass' => 'required|min:8',
             'confirm_pass' => 'required|same:new_pass',
         ];
     }
@@ -36,6 +36,7 @@ class ChangePasswordRequest extends FormRequest
         return [
             'last_pass.required' => 'Password lama wajib diisi.',
             'new_pass.required' => 'Password baru wajib diisi.',
+            'new_pass.min' => 'Password baru minimal 8 karakter.',
             'confirm_pass.required' => 'Konfirmasi password wajib diisi.',
             'confirm_pass.same' => 'Konfirmasi password tidak sama.',
         ];

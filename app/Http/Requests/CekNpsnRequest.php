@@ -22,7 +22,7 @@ class CekNpsnRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'npsn' => 'required|size:8',
+            'npsn' => 'required|digits:8',
         ];
     }
 
@@ -33,7 +33,7 @@ class CekNpsnRequest extends FormRequest
     {
         return [
             'npsn.required' => 'Silakan masukkan NPSN Anda.',
-            'npsn.size' => 'NPSN harus terdiri dari tepat 8 digit angka.',
+            'npsn.digits' => 'NPSN harus terdiri dari tepat 8 digit angka.',
         ];
     }
 }
