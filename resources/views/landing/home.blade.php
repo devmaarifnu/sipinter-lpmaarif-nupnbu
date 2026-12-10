@@ -77,8 +77,8 @@
     position: relative;
 }
 .sip-hero-slide-1 { background-image: url('/assets/images/backgrounds/Background-Sipinter-1.jpg'); }
-.sip-hero-slide-2 { background-image: url('/assets/images/backgrounds/Background-Sipinter-2.jpg'); }
-.sip-hero-slide-3 { background-image: url('/assets/images/backgrounds/Background-Sipinter-3.jpg'); }
+.sip-hero-slide-2 { background-image: url('/assets/images/backgrounds/Background-Sipinter-1.jpg'); }
+.sip-hero-slide-3 { background-image: url('/assets/images/backgrounds/Background-Sipinter-1.jpg'); }
 .sip-carousel-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(100deg, rgba(6,61,34,0.82) 0%, rgba(6,61,34,0.55) 45%, rgba(6,61,34,0.18) 85%, rgba(6,61,34,0.05) 100%);
