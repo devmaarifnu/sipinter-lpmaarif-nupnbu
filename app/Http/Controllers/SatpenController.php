@@ -96,7 +96,7 @@ class SatpenController extends Controller
                      */
                     $registerNumber .= $provinsi->kode_prov . $cabang->kode_kab . $orderedNumber;
 
-                    return DB::transaction(function () use ($request, $registerNumber, $provinsi, $cabang, $makeCategorySatpen, $orderedNumber) {
+                    return DB::transaction(function () use ($request, $registerNumber, $provinsi, $cabang, $makeCategorySatpen, $orderedNumber, $dapo) {
                         /**
                          * Store files
                          * Cabang & wilayah recommendations are temporarily disabled, so the
