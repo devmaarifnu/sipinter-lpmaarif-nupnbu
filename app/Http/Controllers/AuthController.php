@@ -65,12 +65,11 @@ class AuthController extends Controller
 
     public function registerPage() {
         try {
-            $request = Request::capture();
-            $cookieValue = $request->cookie('dapo');
+            $cookieValue = Session::get('dapo');
 
             if (!$cookieValue) return redirect()->route('ceknpsn');
 
-            $cookieValue = json_decode($cookieValue);
+            $cookieValue = (object) $cookieValue;
 
             $keyProv = Strings::removeFirstWord($cookieValue->propinsiluar_negeri_ln);
             $selectedProv = Provinsi::where('nm_prov', 'like', $keyProv)->first();
@@ -140,7 +139,7 @@ class AuthController extends Controller
                             ->first();
             if ($virtualNpsn) {
                 if (!Carbon::now()->gt(Carbon::parse($virtualNpsn->expired_after))){
-                    setcookie('dapo', json_encode([
+                    Session::put('dapo', [
                         "nama" => $virtualNpsn->nama_sekolah,
                         "npsn" => $virtualNpsn->nomor_virtual,
                         "alamat" => "",
@@ -149,7 +148,7 @@ class AuthController extends Controller
                         "kabkotanegara_ln" => $virtualNpsn->kabupaten->nama_kab,
                         "propinsiluar_negeri_ln" => "PROV. ". $virtualNpsn->provinsi->nm_prov,
                         "bentuk_pendidikan" => $virtualNpsn->jenjang->nm_jenjang,
-                    ]), time() + (60 * 10), "/");
+                    ]);
                     return redirect()->route('register');
                 }
                 return redirect()->back()->with('error', 'Nomor NPSN Virtual sudah expired');
@@ -174,7 +173,7 @@ class AuthController extends Controller
                 if (Satpen::where(['npsn' => $jsonResultSekolah["npsn"]])->first()) {
                     return redirect()->back()->with('error', 'NPSN sudah pernah terdaftar dalam sistem');
                 }
-                setcookie('dapo', json_encode($jsonResultSekolah), time() + (60 * 10), "/");
+                Session::put('dapo', $jsonResultSekolah);
                 return redirect()->route('register');
             }
 
