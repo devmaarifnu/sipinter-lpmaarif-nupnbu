@@ -27,6 +27,7 @@ use App\Models\VirtualNPSN;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Carbon\Carbon;
@@ -56,6 +57,17 @@ class SatpenController extends Controller
     {
         $registerNumber = "";
         try {
+            /**
+             * NPSN dan Nama Satpen tidak diambil dari form (bisa dimanipulasi lewat
+             * inspect element), melainkan dari session `dapo` (server-side) yang diset
+             * saat pengecekan NPSN.
+             */
+            $dapo = Session::get('dapo');
+
+            if (!$dapo) return redirect()->route('ceknpsn');
+
+            $dapo = (object) $dapo;
+
             $provinsi = Provinsi::find($request->propinsi);
             $cabang = PengurusCabang::find($request->cabang);
             $lastOfSatpen = Satpen::orderBy('id_satpen', 'desc')->first();
@@ -84,7 +96,7 @@ class SatpenController extends Controller
                      */
                     $registerNumber .= $provinsi->kode_prov . $cabang->kode_kab . $orderedNumber;
 
-                    return DB::transaction(function () use ($request, $registerNumber, $provinsi, $cabang, $makeCategorySatpen, $orderedNumber) {
+                    return DB::transaction(function () use ($request, $registerNumber, $provinsi, $cabang, $makeCategorySatpen, $orderedNumber, $dapo) {
                         /**
                          * Store files
                          * Cabang & wilayah recommendations are temporarily disabled, so the
@@ -114,10 +126,10 @@ class SatpenController extends Controller
                                 'id_pc' => $cabang->id_pc,
                                 'id_kategori' => $makeCategorySatpen->id_kategori,
                                 'id_jenjang' => $request->jenjang,
-                                'npsn' => $request->npsn,
+                                'npsn' => $dapo->npsn,
                                 'no_registrasi' => $registerNumber,
                                 'no_urut' => $orderedNumber,
-                                'nm_satpen' => $request->nm_satpen,
+                                'nm_satpen' => $dapo->nama,
                                 'yayasan' => strtolower($request->yayasan) <> "bhpnu" ? $request->nm_yayasan : $request->yayasan,
                                 'kepsek' => $request->kepsek,
                                 'telpon' => $request->telp,
@@ -153,7 +165,7 @@ class SatpenController extends Controller
                             /*
                             check the is a virtual npsn
                             */
-                            VirtualNPSN::where('nomor_virtual', '=', $request->npsn)->update([
+                            VirtualNPSN::where('nomor_virtual', '=', $dapo->npsn)->update([
                                 'actived_date' => Carbon::now(),
                             ]);
 

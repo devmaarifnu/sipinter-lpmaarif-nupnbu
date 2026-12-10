@@ -55,19 +55,19 @@ Route::get('/informasi/{slug?}', [GeneralController::class, 'readInformasiPage']
 Route::get('/informasi/download/{filename?}', [GeneralController::class, 'downloadFileInformasi'])->name('informasi.download');
 Route::get('/kontak', [GeneralController::class, 'contactPage'])->name('kontak');
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
-Route::post('/login', [AuthController::class, 'loginProses'])->name('login.proses');
+Route::post('/login', [AuthController::class, 'loginProses'])->name('login.proses')->middleware('throttle:login');
 Route::get('/register', [AuthController::class, 'registerPage'])->name('register');
-Route::post('/register', [SatpenController::class, 'registerProses'])->name('register.proses');
+Route::post('/register', [SatpenController::class, 'registerProses'])->name('register.proses')->middleware('throttle:ceknpsn');
 Route::get('/register/success', [AuthController::class, 'registerSuccess'])->name('register.success');
 Route::get('/ceknpsn', [AuthController::class, 'cekNpsnPage'])->name('ceknpsn');
-Route::post('/ceknpsn', [AuthController::class, 'checkNpsn'])->name('ceknpsn.proses');
+Route::post('/ceknpsn', [AuthController::class, 'checkNpsn'])->name('ceknpsn.proses')->middleware('throttle:ceknpsn');
 Route::get('/npsnvirtual', [AuthController::class, 'npsnVirtualPage'])->name('npsnvirtual');
-Route::post('/npsnvirtual', [AuthController::class, 'requestVirtualNPSN'])->name('npsnvirtual.request');
+Route::post('/npsnvirtual', [AuthController::class, 'requestVirtualNPSN'])->name('npsnvirtual.request')->middleware('throttle:ceknpsn');
 Route::get('/json/provcount', [ApiController::class, 'getProvAndCount'])->name('provcount');
 
 Route::middleware('mustlogin')->group(function () {
 
-    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::post('/gantipassword', [AuthController::class, 'changePassword'])->name('changepass');
     Route::get('/upload/{fileName?}', [FileViewerController::class, 'pdfUploadViewer'])->name('viewerpdf');
 
@@ -383,7 +383,7 @@ Route::middleware('mustlogin')->group(function () {
  */
 Route::prefix("auth")->group(function () {
     Route::get('forgot', [ForgotPasswordController::class, 'showForgetPasswordForm'])->name('forgot');
-    Route::post('forgot', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.send');
+    Route::post('forgot', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.send')->middleware('throttle:forgot');
     Route::get('reset/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset');
-    Route::post('reset', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.send');
+    Route::post('reset', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.send')->middleware('throttle:forgot');
 });

@@ -22,7 +22,7 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'npsn' => 'required|unique:satpen,npsn|size:8',
+            'npsn' => 'required|unique:satpen,npsn|digits:8',
             'kabupaten' => 'required|numeric',
             'propinsi' => 'required|numeric',
             'cabang' => 'required|numeric',
@@ -39,7 +39,7 @@ class RegisterRequest extends FormRequest
             'alamat' => 'required|string',
             'aset_tanah' => 'required|in:jamiyah,masyarakat nu',
             'nm_pemilik' => 'required|string',
-            'password' => 'required',
+            'password' => 'required|min:8',
             'passconfirm' => 'required|same:password',
             'no_srt_permohonan' => 'required',
             'tgl_srt_permohonan' => 'required',
@@ -72,7 +72,7 @@ class RegisterRequest extends FormRequest
         return [
             'npsn.required' => 'NPSN wajib diisi.',
             'npsn.unique' => 'NPSN sudah terdaftar.',
-            'npsn.size' => 'NPSN harus terdiri dari tepat 8 digit angka.',
+            'npsn.digits' => 'NPSN harus terdiri dari tepat 8 digit angka.',
             'kabupaten.required' => 'Kabupaten wajib dipilih.',
             'kabupaten.numeric' => 'Kabupaten tidak valid.',
             'propinsi.required' => 'Propinsi wajib dipilih.',
@@ -104,6 +104,7 @@ class RegisterRequest extends FormRequest
             'nm_pemilik.required' => 'Nama pemilik tanah wajib diisi.',
             'nm_pemilik.string' => 'Nama pemilik harus berupa teks.',
             'password.required' => 'Password akun wajib diisi.',
+            'password.min' => 'Password akun minimal 8 karakter.',
             'passconfirm.required' => 'Konfirmasi password wajib diisi.',
             'passconfirm.same' => 'Konfirmasi password tidak sama.',
             'no_srt_permohonan.required' => 'Nomor surat permohonan wajib diisi.',

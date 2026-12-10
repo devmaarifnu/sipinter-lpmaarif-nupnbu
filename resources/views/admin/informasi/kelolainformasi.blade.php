@@ -56,7 +56,7 @@
                                 <td>{{ $row->type }}</td>
                                 <td>{{ \App\Helpers\Date::tglIndo($row->tgl_upload) }}</td>
                                 <td>{{ $row->headline }}</td>
-                                <td>{!! $row->content !!}</td>
+                                <td>{!! \App\Helpers\HtmlSanitizer::clean($row->content) !!}</td>
                                 <td><small>{{ $row->tag }}</small></td>
                                 <td>
                                     <a href="{{ route('informasi', $row->slug) }}">
