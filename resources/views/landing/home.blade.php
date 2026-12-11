@@ -559,9 +559,9 @@
                                     <i class="ti ti-key fs-6"></i>
                                     <p class="mb-0 fs-3">Ganti Password</p>
                                 </a>
-                                <form action="{{ route('logout') }}" method="post" class="d-inline">
+                                <form action="{{ route('logout') }}" method="post" class="d-block w-100">
                                     @csrf
-                                    <button type="submit" class="btn btn-outline-primary mx-3 mt-3 d-block">Logout</button>
+                                    <button type="submit" class="btn btn-outline-primary mt-3 d-block w-100">Logout</button>
                                 </form>
                             </div>
                         </div>
