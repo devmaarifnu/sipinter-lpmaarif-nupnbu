@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\CaptchaValid;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CekNpsnRequest extends FormRequest
@@ -23,6 +24,7 @@ class CekNpsnRequest extends FormRequest
     {
         return [
             'npsn' => 'required|digits:8',
+            'captcha' => ['required', new CaptchaValid],
         ];
     }
 
@@ -34,6 +36,7 @@ class CekNpsnRequest extends FormRequest
         return [
             'npsn.required' => 'Silakan masukkan NPSN Anda.',
             'npsn.digits' => 'NPSN harus terdiri dari tepat 8 digit angka.',
+            'captcha.required' => 'Silakan masukkan kode captcha.',
         ];
     }
 }

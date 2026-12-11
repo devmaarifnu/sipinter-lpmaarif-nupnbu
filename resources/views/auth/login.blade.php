@@ -50,6 +50,18 @@
                     @error('password')<small style="color:#c0392b;">{{ $message }}</small>@enderror
                 </div>
 
+                <div class="sip-field">
+                    <label for="captcha">Kode Captcha</label>
+                    <div class="sip-captcha-wrap">
+                        <input id="captcha" name="captcha" type="text" autocomplete="off" placeholder="Masukkan kode" class="@error('captcha') is-invalid @enderror">
+                        <img id="captchaImg" src="{{ route('captcha.show') }}" data-src="{{ route('captcha.show') }}" alt="Captcha" class="sip-captcha-img" title="Klik untuk mengganti kode" onclick="sipRefreshCaptcha()">
+                        <button type="button" class="sip-captcha-refresh" aria-label="Ganti captcha" onclick="sipRefreshCaptcha()">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    @error('captcha')<small style="color:#c0392b;">{{ $message }}</small>@enderror
+                </div>
+
                 <div class="sip-row-between">
                     <label class="sip-checkbox"><input type="checkbox" name="remember"> Ingat Saya</label>
                     <a href="{{ route('forgot') }}">Lupa Password?</a>
@@ -110,6 +122,10 @@
 
 @section('scripts')
 <script>
+function sipRefreshCaptcha() {
+    var img = document.getElementById('captchaImg');
+    img.src = img.getAttribute('data-src') + '?v=' + Date.now();
+}
 function sipToggleEye(id, btn) {
     var p = document.getElementById(id);
     var s = btn.querySelector('svg');
