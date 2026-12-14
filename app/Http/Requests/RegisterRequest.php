@@ -56,7 +56,7 @@ class RegisterRequest extends FormRequest
             // 'no_srt_rekom_pw' => 'required',
             // 'tgl_srt_rekom_pw' => 'required',
             // 'file_rekom_pw' => 'required|file|mimes:pdf|max:1024',
-            'nm_srt_aset' => "required|in:PCNU,PC Ma'arif NU,PWNU,PW Ma'arif NU",
+            'nm_srt_aset' => "required|in:PCNU,LP Ma'arif NU PCNU,PWNU,LP Ma'arif NU PWNU",
             'daerah_srt_aset' => 'required',
             'no_srt_aset' => 'required',
             'tgl_srt_aset' => 'required',

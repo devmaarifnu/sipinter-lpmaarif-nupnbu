@@ -871,7 +871,7 @@
 
         (async () => {
             var topology = await fetch(
-                '{{ asset("assets/maps/id-all.topo.json") }}'
+                '{{ asset("assets/maps/id-38-provinces.topo.json") }}'
             ).then(function(response){ return response.json(); });
 
             var apiUrl = "{{ route('provcount') }}";
@@ -884,7 +884,10 @@
                 })
                 .then(function(resdata){
                     resdata.forEach(function(item){
-                        mapData.push([item.map, item.record_count]);
+                        mapData.push({
+                            name: item.nm_prov === 'DI Yogyakarta' ? 'Yogyakarta' : item.nm_prov,
+                            value: item.record_count
+                        });
                     });
                 })
                 .catch(function(error){
@@ -933,6 +936,7 @@
                 series: [{
                     data: mapData,
                     name: 'Jumlah Satpen',
+                    joinBy: ['name', 'name'],
                     borderColor: '#fff',
                     borderWidth: 0.5,
                     states: {
