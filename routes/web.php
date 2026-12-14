@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\{
     AuthController,
     BHPNUController,
+    CaptchaController,
     CoretaxController,
     ForgotPasswordController,
     GeneralController,
@@ -54,6 +55,7 @@ Route::get('/verify/{qrcode?}', [GeneralController::class, 'verifyDokumenPage'])
 Route::get('/informasi/{slug?}', [GeneralController::class, 'readInformasiPage'])->name('informasi');
 Route::get('/informasi/download/{filename?}', [GeneralController::class, 'downloadFileInformasi'])->name('informasi.download');
 Route::get('/kontak', [GeneralController::class, 'contactPage'])->name('kontak');
+Route::get('/captcha', [CaptchaController::class, 'show'])->name('captcha.show');
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
 Route::post('/login', [AuthController::class, 'loginProses'])->name('login.proses')->middleware('throttle:login');
 Route::get('/register', [AuthController::class, 'registerPage'])->name('register');
